@@ -4,35 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>My 4 Month Fat Loss Plan</title>
+<meta name="theme-color" content="#e5451f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fit Plan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Fit Plan</title>
 <style>
 :root{
-  --bg:#f6f7f4;--card:#ffffff;--ink:#1d2a24;--muted:#5d6b64;--line:#e1e5df;
-  --accent:#1f7a5a;--accent-ink:#ffffff;--accent-soft:#dff1ea;--warn:#b4571b;--warn-soft:#fbeadd;--bad:#a8322d;--bad-soft:#f9e1df;
+  --bg:#fff7f0;--card:#ffffff;--ink:#221c35;--muted:#6f6786;--line:#f1e4d9;
+  --accent:#e5451f;--accent-ink:#ffffff;--accent-soft:#ffe8de;--accent-text:#b9300f;
+  --violet:#4b3fa8;--violet-soft:#ebe8fb;
+  --warn:#a85408;--warn-soft:#fdeed7;--bad:#b3242b;--bad-soft:#fbe3e2;
+  --shadow:0 1px 2px rgba(34,28,53,.06),0 6px 18px rgba(34,28,53,.06);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#121714;--card:#1b231f;--ink:#e6ece8;--muted:#9aa8a0;--line:#2b3631;--accent:#4cc39a;--accent-ink:#0b1712;--accent-soft:#1e3a2f;--warn:#e59a62;--warn-soft:#3a2a1d;--bad:#ee8a84;--bad-soft:#3b2220;}
+  :root{--bg:#15111f;--card:#1f1a2e;--ink:#f3eefc;--muted:#a79fbd;--line:#322b47;--accent:#ff7a59;--accent-ink:#1b0f0a;--accent-soft:#3b2431;--accent-text:#ff9d82;
+  --violet:#b4a8ff;--violet-soft:#2b2550;--warn:#f0a95c;--warn-soft:#3a2b1c;--bad:#ff8f8a;--bad-soft:#3d2327;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.25);}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 16px 10px;max-width:880px;margin:0 auto}
-h1{font-size:1.35rem;margin:0 0 2px}
-.sub{color:var(--muted);font-size:.9rem}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;background:var(--accent);width:0}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
-nav button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-main{max-width:880px;margin:0 auto;padding:14px 12px 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+header{background:linear-gradient(135deg,#ff6a3d 0%,#e5451f 45%,#7a3fb0 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 18px 20px;border-radius:0 0 26px 26px;box-shadow:var(--shadow)}
+header .in{max-width:880px;margin:0 auto}
+h1{font-size:1.4rem;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:rgba(255,255,255,.88);font-size:.9rem}
+.bar{height:8px;background:rgba(255,255,255,.28);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;background:#fff;width:0;border-radius:6px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(34,28,53,.07)}
+nav .in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
+nav button{border:0;background:transparent;color:var(--muted);padding:8px 2px 7px;font:inherit;font-size:.68rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+nav button span.ic{font-size:1.3rem;line-height:1}
+nav button[aria-selected=true]{color:var(--accent-text);font-weight:700}
+nav button[aria-selected=true] span.ic{transform:translateY(-1px)}
+main{max-width:880px;margin:0 auto;padding:16px 12px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
 .card h2{font-size:1.1rem;margin:0 0 8px}
 .card h3{font-size:1rem;margin:14px 0 6px}
 .grid{display:grid;gap:12px}
-@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
-.stat{background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.grid.three{grid-template-columns:repeat(3,1fr);gap:8px}
+.grid.three .stat{padding:10px 10px}
+.grid.three .stat b{font-size:1.05rem}
+.grid.three .stat span{font-size:.72rem;display:block;line-height:1.25}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{gap:12px}.grid.three .stat b{font-size:1.35rem}.grid.three .stat span{font-size:.82rem}}
+.stat{background:var(--accent-soft);border-radius:16px;padding:12px 14px}
+.stat:nth-child(2){background:var(--violet-soft)}
 .stat b{display:block;font-size:1.35rem}
 .stat span{font-size:.82rem;color:var(--muted)}
 ul.plain{list-style:none;margin:0;padding:0}
@@ -54,15 +73,15 @@ textarea{min-height:70px;resize:vertical}
 label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
 .row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 @media(min-width:640px){.row.r4{grid-template-columns:repeat(4,1fr)}}
-.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
 .btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
 .btn.danger{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);margin-right:4px}
 .pill.w{background:var(--warn-soft);color:var(--warn)}
 .tabs2{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
 .tabs2 button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:10px;font:inherit;font-size:.88rem;cursor:pointer}
-.tabs2 button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tabs2 button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text);font-weight:600}
 .tabs2 button.today{outline:2px dashed var(--accent);outline-offset:1px}
 .do li,.dont li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
 .do li:last-child,.dont li:last-child{border-bottom:0}
@@ -75,6 +94,10 @@ th{color:var(--muted);font-weight:600;font-size:.82rem}
 .heat i{aspect-ratio:1;border-radius:5px;background:var(--line);display:block}
 .heat i.l1{background:var(--accent-soft)}
 .heat i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--card))}
+.more a,.more button.lnk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.more .lnk .ic{font-size:1.5rem}
+.more .lnk small{display:block;color:var(--muted)}
+.back{background:none;border:0;color:var(--accent-text);font:inherit;font-weight:600;padding:0 0 10px;cursor:pointer}
 .heat i.l3{background:var(--accent)}
 .note{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:.92rem;margin:10px 0}
 .good{background:var(--accent-soft);border-left-color:var(--accent)}
@@ -103,14 +126,16 @@ footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 </head>
 <body>
 <header>
-  <h1>My 4 Month Fat Loss Plan</h1>
-  <div class="sub" id="hdrSub"></div>
-  <div class="bar"><i id="hdrBar"></i></div>
+  <div class="in">
+    <h1>Fit Plan</h1>
+    <div class="sub" id="hdrSub"></div>
+    <div class="bar"><i id="hdrBar"></i></div>
+  </div>
 </header>
-<nav><div class="in" id="nav" role="tablist"></div></nav>
+<nav aria-label="Main"><div class="in" id="nav"></div></nav>
 <main id="main"></main>
 <footer>
-  Your entries are saved only in this browser on this device. Use Export on the Tracker tab to back them up or move them to another device.
+  Your entries are saved only on this device. Use Export on the Track tab to back them up or move them to another device.
   General guidance, not medical advice. Check with your doctor before big changes to training or medication.
 </footer>
 
@@ -272,7 +297,8 @@ var HEALTH_CHECKS=[
 ];
 
 /* ---------- helpers ---------- */
-var TABS=[["today","Today"],["workout","Workouts"],["exlog","Exercise log"],["food","Food"],["rules","Do and Don't"],["track","Tracker"],["health","Health checks"],["plan","The plan"]];
+var TABS=[["today","Today","☀️"],["workout","Train","🏋️"],["exlog","Log","📝"],["food","Food","🍽️"],["track","Track","📈"],["more","More","⋯"]];
+var MORE_SUB=["more","rules","health","plan"];
 var current="today";
 var woSel=null;
 var foodMode="nv";
@@ -315,7 +341,8 @@ function renderHeader(){
 }
 function renderNav(){
   var nav=document.getElementById("nav");
-  nav.innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===current)+'">'+t[1]+'</button>';}).join("");
+  var cur=MORE_SUB.indexOf(current)>=0?"more":current;
+  nav.innerHTML=TABS.map(function(t){return '<button data-tab="'+t[0]+'" aria-selected="'+(t[0]===cur)+'"><span class="ic" aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>';}).join("");
 }
 
 /* ---------- views ---------- */
@@ -326,8 +353,8 @@ function viewToday(){
   var lost=(w!==null)?(S.settings.startWeight-w):null;
   var h='<div class="grid three" style="margin-bottom:14px">'+
     '<div class="stat"><b>'+done+' / '+HABITS.length+'</b><span>habits done today</span></div>'+
-    '<div class="stat"><b>'+streak()+' day'+(streak()===1?"":"s")+'</b><span>streak (7 or more habits a day)</span></div>'+
-    '<div class="stat"><b>'+(w!==null?w+' kg':"No entry")+'</b><span>'+(lost!==null?(lost>=0?lost.toFixed(1)+" kg down from start":Math.abs(lost).toFixed(1)+" kg above start"):"log your weight in Tracker")+'</span></div></div>';
+    '<div class="stat"><b>'+streak()+' day'+(streak()===1?"":"s")+'</b><span>day streak</span></div>'+
+    '<div class="stat"><b>'+(w!==null?w+' kg':"No entry")+'</b><span>'+(lost!==null?(lost>=0?lost.toFixed(1)+" kg down from start":Math.abs(lost).toFixed(1)+" kg above start"):"log it in Track")+'</span></div></div>';
   h+='<div class="card"><h2>Today, '+pretty(TODAY)+'</h2>'+
      '<p class="muted" style="margin:0 0 6px">Planned workout: <b style="color:var(--ink)">'+esc(wo.name)+'</b></p><ul class="plain">';
   HABITS.forEach(function(x){
@@ -353,7 +380,7 @@ function viewWorkout(){
   var done=(S.workouts[TODAY]||{});
   h+='<div class="card"><h2>'+esc(wo.name)+'</h2>';
   if(wo.id===todayId)h+='<span class="pill">This is today\'s session</span>';
-  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks save for today\'s date. Log full sets in the Exercise log tab.</p>';
+  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks save for today\'s date. Log full sets in the Log tab.</p>';
   wo.ex.forEach(function(e,i){
     var key=wo.id+"|"+e[0],isCardio=!!e[2];
     h+='<div class="ex"><div class="top"><input type="checkbox" id="e'+i+'" data-ex="'+esc(key)+'"'+(done[key]?" checked":"")+'>'+
@@ -513,7 +540,7 @@ function viewPlan(){
    ['<b>Weeks 1 to 2:</b> light weights, learn the exercises, build the routine','<b>Weeks 3 to 8:</b> add weight or a rep each week, stay consistent with food and steps','<b>Weeks 9 to 12:</b> keep progressing, then do the 12 week blood tests','<b>Weeks 13 to 17:</b> adjust with your doctor, keep going, aim for the targets'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
    '</ul></div></div>'+
    '<div class="card"><h2>How to use this page</h2><ul class="plain">'+
-   ['<b>Today:</b> tick your daily habits','<b>Workouts:</b> follow the session for the day and tick off each exercise','<b>Exercise log:</b> record each exercise with its sets, reps and weight and watch your lifts go up','<b>Food:</b> your sample day, swaps and protein guide','<b>Tracker:</b> log weight, waist, steps and sleep and watch the charts','<b>Health checks:</b> thyroid timing and the 12 week retest list'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
+   ['<b>Today:</b> tick your daily habits','<b>Train:</b> follow the session for the day and tick off each exercise','<b>Log:</b> record each exercise with its sets, reps and weight and watch your lifts go up','<b>Food:</b> your sample day, swaps and protein guide','<b>Track:</b> log weight, waist, steps and sleep and watch the charts','<b>More:</b> do and don\'t, health checks and how to install the app'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
    '</ul></div>';
 }
 
@@ -613,7 +640,28 @@ function viewExlog(){
   return h;
 }
 
-var VIEWS={today:viewToday,workout:viewWorkout,exlog:viewExlog,food:viewFood,rules:viewRules,track:viewTrack,health:viewHealth,plan:viewPlan};
+
+var deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;if(current==="more")render();});
+window.addEventListener("appinstalled",function(){deferredPrompt=null;if(current==="more")render();});
+function isStandalone(){return window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);}
+function viewMore(){
+  var h='<div class="more">'+
+   '<button class="lnk" data-tab="rules"><span class="ic">✅</span><span><b>Do and Don\'t</b><small>The rules in one place</small></span></button>'+
+   '<button class="lnk" data-tab="health"><span class="ic">🩺</span><span><b>Health checks</b><small>Thyroid tablet timing and the 12 week retest</small></span></button>'+
+   '<button class="lnk" data-tab="plan"><span class="ic">🎯</span><span><b>The plan</b><small>Goals, targets and phases</small></span></button></div>';
+  h+='<div class="card"><h2>Install this app</h2>';
+  if(isStandalone())h+='<p style="margin:0">You are using the installed app.</p>';
+  else if(deferredPrompt)h+='<p class="muted" style="margin:0 0 8px">Add Fit Plan to your home screen. It opens full screen like a normal app and works offline.</p><div class="btns"><button class="btn" id="installBtn">Install app</button></div>';
+  else if(isIOS())h+='<p style="margin:0">On iPhone or iPad, open this page in <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.</p>';
+  else h+='<p style="margin:0">On Android, open this page in <b>Chrome</b>, tap the <b>⋮ menu</b>, then <b>Install app</b> or <b>Add to Home screen</b>. On a computer, use the install icon in the address bar.</p>';
+  h+='</div>';
+  h+='<div class="card"><h2>Your data</h2><p class="muted" style="margin:0">Entries are saved on this device only. Use Export backup in the Track tab to keep a copy or move to another phone.</p></div>';
+  return h;
+}
+function subWrap(inner){return '<button class="back" data-tab="more">← More</button>'+inner;}
+var VIEWS={today:viewToday,workout:viewWorkout,exlog:viewExlog,food:viewFood,rules:function(){return subWrap(viewRules());},track:viewTrack,health:function(){return subWrap(viewHealth());},plan:function(){return subWrap(viewPlan());},more:viewMore};
 
 function render(){
   renderHeader();renderNav();
@@ -640,6 +688,7 @@ document.addEventListener("click",function(ev){
     if(draft.sets.length>1)draft.sets.splice(+t.dataset.rmset,1);
     render();return;
   }
+  if(t.id==="installBtn"&&deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;render();});return;}
   if(t.id==="saveEx"){
     readDraft();
     var nm=draft.name.trim(),m=document.getElementById("exMsg");
@@ -738,6 +787,9 @@ document.addEventListener("change",function(ev){
   }
 });
 render();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+}
 </script>
 </body>
 </html>
