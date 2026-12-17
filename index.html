@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My 4 Month Fat Loss Plan</title>
+<style>
+:root{
+  --bg:#f6f7f4;--card:#ffffff;--ink:#1d2a24;--muted:#5d6b64;--line:#e1e5df;
+  --accent:#1f7a5a;--accent-ink:#ffffff;--accent-soft:#dff1ea;--warn:#b4571b;--warn-soft:#fbeadd;--bad:#a8322d;--bad-soft:#f9e1df;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121714;--card:#1b231f;--ink:#e6ece8;--muted:#9aa8a0;--line:#2b3631;--accent:#4cc39a;--accent-ink:#0b1712;--accent-soft:#1e3a2f;--warn:#e59a62;--warn-soft:#3a2a1d;--bad:#ee8a84;--bad-soft:#3b2220;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 10px;max-width:880px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:var(--muted);font-size:.9rem}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+main{max-width:880px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:1.1rem;margin:0 0 8px}
+.card h3{font-size:1rem;margin:14px 0 6px}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:1.35rem}
+.stat span{font-size:.82rem;color:var(--muted)}
+ul.plain{list-style:none;margin:0;padding:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+.chk label{flex:1;cursor:pointer}
+.chk.done label{color:var(--muted);text-decoration:line-through}
+.ex{padding:10px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex .top{display:flex;gap:10px;align-items:flex-start}
+.ex .top input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.ex .nm{flex:1}
+.ex .nm small{display:block;color:var(--muted)}
+.ex .kg{display:flex;align-items:center;gap:6px;margin:6px 0 0 32px;font-size:.88rem;color:var(--muted)}
+input[type=number],input[type=text],input[type=date],textarea,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.ex .kg input{width:90px;padding:5px 8px}
+textarea{min-height:70px;resize:vertical}
+label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:640px){.row.r4{grid-template-columns:repeat(4,1fr)}}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.danger{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.tabs2{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs2 button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:10px;font:inherit;font-size:.88rem;cursor:pointer}
+.tabs2 button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tabs2 button.today{outline:2px dashed var(--accent);outline-offset:1px}
+.do li,.dont li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+.do li:last-child,.dont li:last-child{border-bottom:0}
+.do li::before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:700}
+.dont li::before{content:"✕";position:absolute;left:4px;color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.82rem}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:8px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--line);display:block}
+.heat i.l1{background:var(--accent-soft)}
+.heat i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--card))}
+.heat i.l3{background:var(--accent)}
+.note{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;font-size:.92rem;margin:10px 0}
+.good{background:var(--accent-soft);border-left-color:var(--accent)}
+.muted{color:var(--muted)}
+.meal{padding:10px 0;border-bottom:1px solid var(--line)}
+.meal:last-child{border-bottom:0}
+.meal b{display:block}
+svg{width:100%;height:auto;display:block}
+.chartbox text{fill:var(--muted);font-size:15px}
+.empty{color:var(--muted);font-style:italic}
+details{border-bottom:1px solid var(--line);padding:8px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600}
+footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>My 4 Month Fat Loss Plan</h1>
+  <div class="sub" id="hdrSub"></div>
+  <div class="bar"><i id="hdrBar"></i></div>
+</header>
+<nav><div class="in" id="nav" role="tablist"></div></nav>
+<main id="main"></main>
+<footer>
+  Your entries are saved only in this browser on this device. Use Export on the Tracker tab to back them up or move them to another device.
+  General guidance, not medical advice. Check with your doctor before big changes to training or medication.
+</footer>
+
+<script>
+"use strict";
+/* ---------- storage ---------- */
+var KEY="fitplan.v1";
+var memFallback=null;
+function defaults(){
+  return {settings:{start:"2026-12-18",days:120,startWeight:74,targetWeight:70,startWaist:"",targetWaist:90},
+          checks:{},workouts:{},lifts:{},log:{},health:{tabletStart:"",lastTsh:"",done:{}}};
+}
+function load(){
+  var d=defaults(),raw=null;
+  try{raw=localStorage.getItem(KEY);}catch(e){raw=memFallback;}
+  if(raw){try{var p=JSON.parse(raw);for(var k in d){if(p[k]!==undefined){d[k]=(typeof d[k]==="object"&&!Array.isArray(d[k]))?Object.assign(d[k],p[k]):p[k];}}}catch(e){}}
+  return d;
+}
+var S=load();
+function save(){
+  var s=JSON.stringify(S);
+  try{localStorage.setItem(KEY,s);}catch(e){memFallback=s;}
+}
+
+/* ---------- date helpers ---------- */
+function ymd(d){var m=d.getMonth()+1,day=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(day<10?"0":"")+day;}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return ymd(d);}
+function diffDays(a,b){return Math.round((parse(b)-parse(a))/86400000);}
+function pretty(s){return parse(s).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"});}
+function prettyLong(s){return parse(s).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});}
+var TODAY=ymd(new Date());
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ---------- content ---------- */
+var HABITS=[
+  {id:"tablet",t:"Took my thyroid tablet as prescribed (empty stomach, 30 to 60 min before breakfast)"},
+  {id:"workout",t:"Workout or planned cardio done"},
+  {id:"steps",t:"8,000+ steps"},
+  {id:"walk",t:"10 to 15 minute walk after dinner"},
+  {id:"protein",t:"Protein at every meal (about 130 g for the day)"},
+  {id:"water",t:"3 to 3.5 litres of water"},
+  {id:"sugar",t:"No sugary drinks, sweets, bakery items or fried snacks"},
+  {id:"alcohol",t:"No alcohol"},
+  {id:"dinner",t:"Dinner finished by about 9 pm, lighter than lunch"},
+  {id:"sleep",t:"7 to 8 hours of sleep"}
+];
+
+var WORKOUTS=[
+  {id:"d1",name:"Day 1: Lower body and core",wd:[1],ex:[
+    ["Squat or leg press","3 sets of 8 to 10"],["Romanian deadlift","3 sets of 8 to 10"],
+    ["Walking lunges or split squats","2 sets of 10 per leg"],["Leg curl","2 sets of 12"],
+    ["Plank","3 sets of 30 to 45 seconds"],["Incline walk to finish","15 minutes",1]]},
+  {id:"d2",name:"Day 2: Upper body",wd:[2],ex:[
+    ["Bench press (dumbbell or barbell)","3 sets of 8 to 10"],["Lat pulldown or assisted pull-ups","3 sets of 8 to 10"],
+    ["Overhead dumbbell press","3 sets of 10"],["Seated row","3 sets of 10 to 12"],
+    ["Biceps curl and triceps pushdown","2 sets each of 12"],["Easy cardio to finish","15 to 20 minutes",1]]},
+  {id:"d3",name:"Day 3: Easy cardio",wd:[3],ex:[
+    ["Brisk walk, cycle or cross-trainer","40 to 50 minutes, talking pace",1]]},
+  {id:"d4",name:"Day 4: Lower body",wd:[4],ex:[
+    ["Deadlift or hip thrust","3 sets of 6 to 8"],["Goblet squat or leg press","3 sets of 10"],
+    ["Step-ups","2 sets of 10 per leg"],["Calf raises","3 sets of 15"],
+    ["Hanging knee raises or dead bug","3 sets of 10"],["Incline walk to finish","15 minutes",1]]},
+  {id:"d5",name:"Day 5: Upper body",wd:[5],ex:[
+    ["Incline dumbbell press","3 sets of 10"],["Pull-ups or lat pulldown","3 sets of 8 to 10"],
+    ["Lateral raises","3 sets of 12 to 15"],["Face pulls","3 sets of 15"],
+    ["Arms superset","2 sets"],["Easy cardio to finish","15 to 20 minutes",1]]},
+  {id:"d6",name:"Day 6: Long walk or hike",wd:[6],ex:[
+    ["Long easy walk or hike","60 minutes or more",1]]},
+  {id:"d7",name:"Day 7: Rest",wd:[0],ex:[
+    ["Full rest, light stretching if you like","Sleep well, eat on plan",1]]}
+];
+
+var MEALS=[
+  {when:"Breakfast, around 8:30",
+   nv:"3 egg omelette with vegetables and 1 slice of multigrain toast. Tea or coffee without sugar.",
+   v:"Moong dal chilla with paneer filling, or oats cooked in milk with a scoop of whey and a handful of nuts.",
+   kcal:"350 to 400 kcal, 25 to 30 g protein"},
+  {when:"Mid-morning",
+   nv:"1 whole fruit (apple, guava, papaya or orange) and a handful of almonds or walnuts.",
+   v:"Same as non-veg.",kcal:"150 to 200 kcal"},
+  {when:"Lunch, around 1:30",
+   nv:"1 to 2 rotis or a fist-sized portion of rice, a big bowl of dal, a large serving of sabzi, salad, and 100 to 150 g chicken or fish. Dahi on the side.",
+   v:"Same with 100 to 150 g paneer or tofu, or a double portion of dal and a bowl of curd.",
+   kcal:"500 to 600 kcal, 35 to 40 g protein"},
+  {when:"Pre-workout, 1 hour before",
+   nv:"A banana or a few dates. Black coffee if you like it.",v:"Same as non-veg.",kcal:"100 kcal"},
+  {when:"Post-workout or evening",
+   nv:"Whey shake, or roasted chana with a glass of buttermilk. Sprouts chaat also works.",
+   v:"Same as non-veg.",kcal:"150 to 200 kcal, 20 to 25 g protein"},
+  {when:"Dinner, before 9",
+   nv:"1 roti or a small portion of rice, grilled fish or chicken, and a large portion of vegetables or a soup.",
+   v:"1 roti, tofu or paneer, and a large portion of vegetables or a soup.",
+   kcal:"400 to 450 kcal, 30 to 35 g protein"}
+];
+
+var EAT_MORE=[
+  "Protein at every meal: eggs, chicken, fish, paneer, tofu, dal, dahi, sprouts, whey",
+  "Vegetables and salad at lunch and dinner, half the plate",
+  "Oats, millets, dal, chana and whole fruit for fibre",
+  "Fatty fish (salmon, sardines, mackerel) twice a week, or an omega-3 supplement if you don't eat fish",
+  "Walnuts, flax and chia in small amounts",
+  "Plenty of water, and plain tea or coffee without sugar"
+];
+var CUT=[
+  "Sugary drinks, packaged juice, sweets, mithai and bakery items",
+  "Maida, white bread, biscuits and instant noodles",
+  "Deep-fried snacks, namkeen and packaged chips",
+  "Alcohol, as close to zero as you can for these 4 months",
+  "Eating late at night, and large dinners",
+  "Skipping meals and then overeating later"
+];
+var PROTEIN=[
+  ["1 egg","6 g"],["100 g cooked chicken breast","30 g"],["100 g cooked fish","20 to 22 g"],["100 g paneer","18 g"],
+  ["100 g tofu","12 g"],["1 cup cooked dal","9 g"],["200 g dahi","7 g"],["1 scoop whey","24 g"],
+  ["30 g roasted chana","6 g"],["1 cup sprouts","8 g"]
+];
+var SWAPS=[
+  ["Cold drink or juice","Water, lime water without sugar, buttermilk, unsweetened tea"],
+  ["Samosa, pakora, chips","Roasted chana, makhana, sprouts chaat, a fruit with nuts"],
+  ["White bread or maida roti","Multigrain roti or a small portion of brown rice or millets"],
+  ["Sweets after meals","A piece of fruit, or 1 to 2 dates"],
+  ["Fried chicken","Grilled or tandoori chicken, or a light curry"],
+  ["Late-night snacking","A glass of water, or a cup of herbal tea, then sleep"]
+];
+
+var DOS=[
+  "Lift 4 days a week and add a little weight or a rep each week",
+  "Walk after dinner every day, it helps blood sugar and triglycerides",
+  "Eat protein first at every meal, then vegetables, then carbs",
+  "Sleep 7 to 8 hours at consistent times",
+  "Weigh yourself 2 or 3 mornings a week and use the average",
+  "Measure your waist at the navel every 2 weeks and take a photo",
+  "Take your thyroid tablet the same way every day, away from calcium, iron and multivitamins by at least 4 hours",
+  "Plan tomorrow's meals tonight, and prep protein in bulk on Sundays",
+  "Warm up for 5 to 8 minutes before lifting, and keep 1 to 2 reps in reserve",
+  "Repeat TSH with FT4 when your doctor says, and the fasting lipids, HbA1c and ALT at about 12 weeks"
+];
+var DONTS=[
+  "Don't crash diet or go much below your calorie target, it backfires with a thyroid condition",
+  "Don't change your thyroid dose yourself, or skip it on busy days",
+  "Don't take biotin or hair, skin and nails supplements for a few days before a thyroid test",
+  "Don't self-supplement iodine, kelp or thyroid-support products",
+  "Don't drink alcohol, it raises triglycerides and liver enzymes",
+  "Don't chase crunches for belly fat, you can't spot-reduce it",
+  "Don't judge progress by the scale alone, watch waist, strength and how you feel",
+  "Don't train through chest pain, dizziness, a racing heart or tremors, and tell your doctor if it happens",
+  "Don't test lipids without a proper 10 to 12 hour fast",
+  "Don't take a missed week as failure, restart the next day"
+];
+
+var HEALTH_CHECKS=[
+  "TSH with FT4 repeated as advised (usually 6 to 8 weeks after starting or changing a dose)",
+  "Fasting lipid profile after a 10 to 12 hour fast, no alcohol for a few days before",
+  "HbA1c",
+  "ALT and the rest of the liver panel",
+  "Vitamin D and B12, if your doctor wants them rechecked",
+  "Review the plan with your doctor and adjust"
+];
+
+/* ---------- helpers ---------- */
+var TABS=[["today","Today"],["workout","Workouts"],["food","Food"],["rules","Do and Don't"],["track","Tracker"],["health","Health checks"],["plan","The plan"]];
+var current="today";
+var woSel=null;
+var foodMode="nv";
+
+function dayInfo(){
+  var n=diffDays(S.settings.start,TODAY)+1,total=S.settings.days;
+  return {n:n,total:total};
+}
+function scoreFor(date){
+  var c=S.checks[date]||{},n=0;
+  HABITS.forEach(function(h){if(c[h.id])n++;});
+  return n;
+}
+function streak(){
+  var d=TODAY,count=0;
+  if(scoreFor(d)<7)d=addDays(d,-1);
+  while(scoreFor(d)>=7){count++;d=addDays(d,-1);if(count>400)break;}
+  return count;
+}
+function weekdayWorkout(date){
+  var w=parse(date).getDay();
+  for(var i=0;i<WORKOUTS.length;i++){if(WORKOUTS[i].wd.indexOf(w)>=0)return WORKOUTS[i];}
+  return WORKOUTS[0];
+}
+function sortedLog(){
+  return Object.keys(S.log).sort().map(function(k){var o=S.log[k];o.date=k;return o;});
+}
+function latest(field){
+  var arr=sortedLog().filter(function(e){return e[field]!==undefined&&e[field]!==""&&!isNaN(+e[field]);});
+  return arr.length?+arr[arr.length-1][field]:null;
+}
+
+/* ---------- header ---------- */
+function renderHeader(){
+  var di=dayInfo(),sub=document.getElementById("hdrSub"),bar=document.getElementById("hdrBar");
+  
+  if(di.n<1){sub.textContent="Starts "+prettyLong(S.settings.start)+" ("+(1-di.n)+" days to go)";bar.style.width="0";}
+  else if(di.n>di.total){sub.textContent="Plan window finished on "+prettyLong(addDays(S.settings.start,di.total-1))+". Keep going or review with your doctor.";bar.style.width="100%";}
+  else{sub.textContent="Day "+di.n+" of "+di.total+" · week "+Math.ceil(di.n/7)+" · ends "+prettyLong(addDays(S.settings.start,di.total-1));bar.style.width=Math.round(di.n/di.total*100)+"%";}
+}
+function renderNav(){
+  var nav=document.getElementById("nav");
+  nav.innerHTML=TABS.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(t[0]===current)+'">'+t[1]+'</button>';}).join("");
+}
+
+/* ---------- views ---------- */
+function viewToday(){
+  var c=S.checks[TODAY]||{},done=scoreFor(TODAY),di=dayInfo();
+  var wo=weekdayWorkout(TODAY);
+  var w=latest("weight"),wa=latest("waist");
+  var lost=(w!==null)?(S.settings.startWeight-w):null;
+  var h='<div class="grid three" style="margin-bottom:14px">'+
+    '<div class="stat"><b>'+done+' / '+HABITS.length+'</b><span>habits done today</span></div>'+
+    '<div class="stat"><b>'+streak()+' day'+(streak()===1?"":"s")+'</b><span>streak (7 or more habits a day)</span></div>'+
+    '<div class="stat"><b>'+(w!==null?w+' kg':"No entry")+'</b><span>'+(lost!==null?(lost>=0?lost.toFixed(1)+" kg down from start":Math.abs(lost).toFixed(1)+" kg above start"):"log your weight in Tracker")+'</span></div></div>';
+  h+='<div class="card"><h2>Today, '+pretty(TODAY)+'</h2>'+
+     '<p class="muted" style="margin:0 0 6px">Planned workout: <b style="color:var(--ink)">'+esc(wo.name)+'</b></p><ul class="plain">';
+  HABITS.forEach(function(x){
+    h+='<li class="chk'+(c[x.id]?" done":"")+'"><input type="checkbox" id="h_'+x.id+'" data-habit="'+x.id+'"'+(c[x.id]?" checked":"")+'><label for="h_'+x.id+'">'+esc(x.t)+'</label></li>';
+  });
+  h+='</ul></div>';
+  h+='<div class="card"><h2>Last 14 days</h2><div class="heat">';
+  for(var i=13;i>=0;i--){
+    var d=addDays(TODAY,-i),sc=scoreFor(d),cl=sc>=9?"l3":sc>=7?"l2":sc>=1?"l1":"";
+    h+='<i class="'+cl+'" title="'+pretty(d)+': '+sc+' of '+HABITS.length+'"></i>';
+  }
+  h+='</div><p class="muted" style="margin:8px 0 0;font-size:.85rem">Darker means more habits ticked. Hover or long-press a square for the day.</p></div>';
+  return h;
+}
+
+function viewWorkout(){
+  if(!woSel)woSel=weekdayWorkout(TODAY).id;
+  var todayId=weekdayWorkout(TODAY).id;
+  var h='<div class="tabs2">'+WORKOUTS.map(function(w){
+    return '<button data-wo="'+w.id+'" aria-pressed="'+(w.id===woSel)+'" class="'+(w.id===todayId?"today":"")+'">'+esc(w.name.split(":")[0])+'</button>';
+  }).join("")+'</div>';
+  var wo=WORKOUTS.filter(function(w){return w.id===woSel;})[0];
+  var done=(S.workouts[TODAY]||{});
+  h+='<div class="card"><h2>'+esc(wo.name)+'</h2>';
+  if(wo.id===todayId)h+='<span class="pill">This is today\'s session</span>';
+  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks and weights save for today\'s date.</p>';
+  wo.ex.forEach(function(e,i){
+    var key=wo.id+"|"+e[0],isCardio=!!e[2];
+    h+='<div class="ex"><div class="top"><input type="checkbox" id="e'+i+'" data-ex="'+esc(key)+'"'+(done[key]?" checked":"")+'>'+
+       '<label class="nm" for="e'+i+'"><b>'+esc(e[0])+'</b><small>'+esc(e[1])+'</small></label></div>';
+    if(!isCardio){
+      h+='<div class="kg"><span>Last weight (kg):</span><input type="number" inputmode="decimal" min="0" step="0.5" data-lift="'+esc(e[0])+'" value="'+(S.lifts[e[0]]!==undefined?esc(S.lifts[e[0]]):"")+'" placeholder="kg"></div>';
+    }
+    h+='</div>';
+  });
+  h+='</div>';
+  h+='<div class="note good"><b>Weekly pattern:</b> Mon Day 1 lower, Tue Day 2 upper, Wed easy cardio, Thu Day 4 lower, Fri Day 5 upper, Sat long walk, Sun rest. Daily target: 8,000 to 10,000 steps, plus a short walk after dinner.</div>';
+  h+='<div class="note">Stop and tell your doctor if you get chest pain, dizziness, a racing heart or tremors while training, especially while your thyroid dose is being adjusted.</div>';
+  return h;
+}
+
+function viewFood(){
+  var h='<div class="grid three" style="margin-bottom:14px">'+
+    '<div class="stat"><b>~1,900</b><span>kcal a day (estimate)</span></div>'+
+    '<div class="stat"><b>~130 g</b><span>protein a day</span></div>'+
+    '<div class="stat"><b>3 to 3.5 L</b><span>water a day</span></div></div>';
+  h+='<div class="note">These are estimates for a gentle deficit of about 400 to 500 kcal. If your weight and waist haven\'t moved after 2 to 3 weeks, trim about 150 to 200 kcal, mostly from rice, roti or oil. Don\'t go lower than this.</div>';
+  h+='<div class="tabs2"><button data-food="nv" aria-pressed="'+(foodMode==="nv")+'">Eggs and meat</button><button data-food="v" aria-pressed="'+(foodMode==="v")+'">Vegetarian</button></div>';
+  h+='<div class="card"><h2>A sample day</h2>';
+  MEALS.forEach(function(m){
+    h+='<div class="meal"><b>'+esc(m.when)+'</b>'+esc(m[foodMode])+'<div class="muted" style="font-size:.85rem;margin-top:2px">'+esc(m.kcal)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="note good"><b>Thyroid tablet:</b> take it on an empty stomach and wait 30 to 60 minutes before tea, coffee, milk, dahi or breakfast. Keep calcium, iron, magnesium and multivitamins at least 4 hours away from it.</div>';
+  h+='<div class="grid two"><div class="card do"><h2>Eat more of</h2><ul class="plain">'+EAT_MORE.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>'+
+     '<div class="card dont"><h2>Cut back on or avoid</h2><ul class="plain">'+CUT.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div></div>';
+  h+='<div class="card"><h2>Easy swaps</h2><table><tr><th>Instead of</th><th>Try</th></tr>'+SWAPS.map(function(s){return "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td></tr>";}).join("")+'</table></div>';
+  h+='<div class="card"><h2>Protein quick reference</h2><p class="muted" style="margin:0 0 6px;font-size:.88rem">Approximate values, they vary by brand and how you cook.</p><table><tr><th>Food</th><th>Protein</th></tr>'+PROTEIN.map(function(s){return "<tr><td>"+esc(s[0])+"</td><td>"+esc(s[1])+"</td></tr>";}).join("")+'</table></div>';
+  return h;
+}
+
+function viewRules(){
+  return '<div class="card do"><h2>What to do</h2><ul class="plain">'+DOS.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>'+
+         '<div class="card dont"><h2>What not to do</h2><ul class="plain">'+DONTS.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>'+
+         '<div class="card"><h2>Fat loss and belly fat</h2><p style="margin:0">Visceral fat responds well to a steady calorie deficit, strength training, regular walking, less sugar and alcohol, and good sleep. You can\'t spot-reduce it with crunches, so the plan works on the whole body and the waist comes down as total fat drops. Aim for a waist under '+esc(S.settings.targetWaist)+' cm.</p></div>';
+}
+
+function lineChart(points,opts){
+  /* points: [{date,v}] */
+  if(!points.length)return '<p class="empty">No entries yet.</p>';
+  var W=640,H=220,pl=38,pr=12,pt=14,pb=26;
+  var vals=points.map(function(p){return p.v;});
+  if(opts.target!==undefined&&opts.target!==""&&!isNaN(+opts.target))vals.push(+opts.target);
+  var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
+  if(mn===mx){mn-=1;mx+=1;}
+  var pad=(mx-mn)*0.12;mn-=pad;mx+=pad;
+  var t0=parse(points[0].date).getTime(),t1=parse(points[points.length-1].date).getTime();
+  if(t0===t1)t1=t0+86400000;
+  function X(d){return pl+(parse(d).getTime()-t0)/(t1-t0)*(W-pl-pr);}
+  function Y(v){return pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);}
+  var s='<svg class="chartbox" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opts.label)+'">';
+  for(var i=0;i<=4;i++){
+    var v=mn+(mx-mn)*i/4,y=Y(v);
+    s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(y+3)+'" text-anchor="end">'+v.toFixed(1)+'</text>';
+  }
+  if(opts.target!==undefined&&opts.target!==""&&!isNaN(+opts.target)){
+    var ty=Y(+opts.target);
+    s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ty+'" y2="'+ty+'" stroke="var(--warn)" stroke-dasharray="5 4"/><text x="'+(W-pr)+'" y="'+(ty-4)+'" text-anchor="end" style="fill:var(--warn)">target '+opts.target+'</text>';
+  }
+  var d=points.map(function(p,i){return (i?"L":"M")+X(p.date).toFixed(1)+" "+Y(p.v).toFixed(1);}).join(" ");
+  s+='<path d="'+d+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
+  points.forEach(function(p){s+='<circle cx="'+X(p.date).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3.5" fill="var(--accent)"><title>'+pretty(p.date)+': '+p.v+'</title></circle>';});
+  s+='<text x="'+pl+'" y="'+(H-6)+'">'+pretty(points[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">'+pretty(points[points.length-1].date)+'</text></svg>';
+  return s;
+}
+function series(field){
+  return sortedLog().filter(function(e){return e[field]!==undefined&&e[field]!==""&&!isNaN(+e[field]);}).map(function(e){return {date:e.date,v:+e[field]};});
+}
+
+function viewTrack(){
+  var e=S.log[TODAY]||{};
+  var h='<div class="card"><h2>Log an entry</h2><div class="row" style="margin-bottom:10px"><div><label class="f" for="f_date">Date</label><input type="date" id="f_date" value="'+TODAY+'" max="'+TODAY+'"></div><div></div></div>'+
+   '<div class="row r4">'+
+   '<div><label class="f" for="f_weight">Weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="f_weight" value="'+(e.weight!==undefined?esc(e.weight):"")+'"></div>'+
+   '<div><label class="f" for="f_waist">Waist at navel (cm)</label><input type="number" inputmode="decimal" step="0.1" id="f_waist" value="'+(e.waist!==undefined?esc(e.waist):"")+'"></div>'+
+   '<div><label class="f" for="f_steps">Steps</label><input type="number" inputmode="numeric" id="f_steps" value="'+(e.steps!==undefined?esc(e.steps):"")+'"></div>'+
+   '<div><label class="f" for="f_sleep">Sleep (hours)</label><input type="number" inputmode="decimal" step="0.25" id="f_sleep" value="'+(e.sleep!==undefined?esc(e.sleep):"")+'"></div>'+
+   '<div><label class="f" for="f_protein">Protein (g)</label><input type="number" inputmode="numeric" id="f_protein" value="'+(e.protein!==undefined?esc(e.protein):"")+'"></div>'+
+   '<div><label class="f" for="f_kcal">Calories (optional)</label><input type="number" inputmode="numeric" id="f_kcal" value="'+(e.kcal!==undefined?esc(e.kcal):"")+'"></div>'+
+   '<div><label class="f" for="f_water">Water (litres)</label><input type="number" inputmode="decimal" step="0.1" id="f_water" value="'+(e.water!==undefined?esc(e.water):"")+'"></div>'+
+   '<div></div></div>'+
+   '<div style="margin-top:10px"><label class="f" for="f_notes">Notes (energy, mood, cravings, how training felt)</label><textarea id="f_notes">'+(e.notes?esc(e.notes):"")+'</textarea></div>'+
+   '<div class="btns"><button class="btn" id="saveEntry">Save entry</button></div><p class="muted" id="saveMsg" style="margin:8px 0 0;font-size:.88rem"></p></div>';
+
+  var wS=series("weight"),waS=series("waist");
+  h+='<div class="card"><h2>Weight</h2>'+lineChart(wS,{label:"Weight over time",target:S.settings.targetWeight})+'</div>';
+  h+='<div class="card"><h2>Waist</h2>'+lineChart(waS,{label:"Waist over time",target:S.settings.targetWaist})+'</div>';
+
+  var log=sortedLog().slice().reverse();
+  h+='<div class="card"><h2>History</h2>';
+  if(!log.length)h+='<p class="empty">Nothing logged yet.</p>';
+  else{
+    h+='<div style="overflow-x:auto"><table><tr><th>Date</th><th>Wt</th><th>Waist</th><th>Steps</th><th>Sleep</th><th>Prot</th><th>Kcal</th><th>Water</th><th></th></tr>';
+    log.forEach(function(x){
+      function c(v){return v===undefined||v===""?"-":esc(v);}
+      h+='<tr><td>'+esc(pretty(x.date))+'</td><td>'+c(x.weight)+'</td><td>'+c(x.waist)+'</td><td>'+c(x.steps)+'</td><td>'+c(x.sleep)+'</td><td>'+c(x.protein)+'</td><td>'+c(x.kcal)+'</td><td>'+c(x.water)+'</td><td><button class="btn alt" data-del="'+x.date+'" style="padding:3px 9px">Delete</button></td></tr>';
+      if(x.notes)h+='<tr><td></td><td colspan="8" class="muted">'+esc(x.notes)+'</td></tr>';
+    });
+    h+='</table></div>';
+  }
+  h+='</div>';
+
+  h+='<div class="card"><h2>Targets and settings</h2><div class="row r4">'+
+   '<div><label class="f" for="s_start">Start date</label><input type="date" id="s_start" value="'+esc(S.settings.start)+'"></div>'+
+   '<div><label class="f" for="s_sw">Start weight (kg)</label><input type="number" step="0.1" id="s_sw" value="'+esc(S.settings.startWeight)+'"></div>'+
+   '<div><label class="f" for="s_tw">Target weight (kg)</label><input type="number" step="0.1" id="s_tw" value="'+esc(S.settings.targetWeight)+'"></div>'+
+   '<div><label class="f" for="s_twa">Target waist (cm)</label><input type="number" step="0.1" id="s_twa" value="'+esc(S.settings.targetWaist)+'"></div></div>'+
+   '<div class="btns"><button class="btn alt" id="saveSettings">Save targets</button></div></div>';
+
+  h+='<div class="card"><h2>Back up your data</h2><p class="muted" style="margin:0 0 8px;font-size:.92rem">Everything is stored in this browser only. Clearing site data or switching phone or browser will lose it, so export now and then.</p>'+
+   '<div class="btns"><button class="btn" id="exportBtn">Export backup</button><button class="btn alt" id="importBtn">Import backup</button><button class="btn danger" id="resetBtn">Erase everything</button></div>'+
+   '<input type="file" id="importFile" accept="application/json,.json" style="display:none"><p class="muted" id="dataMsg" style="margin:8px 0 0;font-size:.88rem"></p></div>';
+  return h;
+}
+
+function viewHealth(){
+  var hs=S.health,end=addDays(S.settings.start,S.settings.days-1),twelve=addDays(S.settings.start,84);
+  var next="";
+  if(hs.lastTsh)next=addDays(hs.lastTsh,56);
+  var h='<div class="card"><h2>Thyroid tablet and tests</h2>'+
+   '<div class="row"><div><label class="f" for="t_start">Date I started or last changed the dose</label><input type="date" id="t_start" value="'+esc(hs.tabletStart)+'"></div>'+
+   '<div><label class="f" for="t_tsh">Date of my last TSH test</label><input type="date" id="t_tsh" value="'+esc(hs.lastTsh)+'"></div></div>'+
+   '<div class="btns"><button class="btn alt" id="saveHealth">Save dates</button></div>';
+  if(next){
+    var left=diffDays(TODAY,next);
+    h+='<div class="note '+(left<=0?"":"good")+'"><b>Next TSH check:</b> about '+prettyLong(next)+' (8 weeks after the last test). '+(left<=0?"That is due now, so ask your doctor about repeating TSH with FT4.":"That is in "+left+" days. Your doctor decides the exact timing.")+'</div>';
+  }else h+='<p class="muted" style="margin:10px 0 0;font-size:.9rem">Add the date of your last TSH test to see when the next check is due.</p>';
+  h+='</div>';
+  h+='<div class="card"><h2>12 week recheck, around '+prettyLong(twelve)+'</h2><p class="muted" style="margin:0 0 4px;font-size:.9rem">Book these together with your doctor.</p><ul class="plain">';
+  HEALTH_CHECKS.forEach(function(t,i){
+    var on=!!hs.done[i];
+    h+='<li class="chk'+(on?" done":"")+'"><input type="checkbox" id="hc'+i+'" data-hc="'+i+'"'+(on?" checked":"")+'><label for="hc'+i+'">'+esc(t)+'</label></li>';
+  });
+  h+='</ul></div>';
+  h+='<div class="card"><h2>Taking your thyroid tablet well</h2><ul class="plain do">'+
+   ['Take it at the same time every day, on an empty stomach, with water. First thing in the morning, 30 to 60 minutes before breakfast, is the usual routine. Bedtime at least 3 hours after dinner also works if your doctor agrees.',
+    'Wait 30 to 60 minutes before tea, coffee, milk, dahi or a whey shake.',
+    'Keep calcium, iron, magnesium and multivitamins at least 4 hours away from the tablet.',
+    'Normal amounts of soy, broccoli, cabbage and cauliflower are fine.',
+    'Stop biotin or hair, skin and nails supplements a few days before a thyroid test.',
+    'Never change the dose yourself. Tell your doctor if you get tremors, a racing heart, poor sleep or unusual sweating.'
+   ].map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+'</ul></div>';
+  h+='<div class="note">Why this matters: an under-active thyroid can raise cholesterol and triglycerides and slow fat loss. Once it is controlled, lipids and weight often become easier to improve. Judge progress by waist, strength and how you feel, not just the scale.</div>';
+  return h;
+}
+
+function viewPlan(){
+  var end=prettyLong(addDays(S.settings.start,S.settings.days-1));
+  return '<div class="card"><h2>The goal</h2><p style="margin:0">Lose fat, especially belly fat, and build a fitter body over about 4 months, starting '+prettyLong(S.settings.start)+' and finishing around '+end+'. Along the way, bring triglycerides, cholesterol and blood sugar into healthier territory, with your thyroid managed alongside it.</p></div>'+
+   '<div class="grid two"><div class="card"><h2>Targets</h2><ul class="plain">'+
+   ['Fat loss of about 3 to 5 kg, ending around '+esc(S.settings.targetWeight)+' kg','Waist at the navel under '+esc(S.settings.targetWaist)+' cm','About 1,900 kcal and 130 g protein a day','8,000 to 10,000 steps a day, plus a walk after dinner','4 strength or training days and 1 easy cardio day each week','7 to 8 hours of sleep a night'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
+   '</ul></div><div class="card"><h2>Phases</h2><ul class="plain">'+
+   ['<b>Weeks 1 to 2:</b> light weights, learn the exercises, build the routine','<b>Weeks 3 to 8:</b> add weight or a rep each week, stay consistent with food and steps','<b>Weeks 9 to 12:</b> keep progressing, then do the 12 week blood tests','<b>Weeks 13 to 17:</b> adjust with your doctor, keep going, aim for the targets'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
+   '</ul></div></div>'+
+   '<div class="card"><h2>How to use this page</h2><ul class="plain">'+
+   ['<b>Today:</b> tick your daily habits','<b>Workouts:</b> follow the session for the day and log your weights','<b>Food:</b> your sample day, swaps and protein guide','<b>Tracker:</b> log weight, waist, steps and sleep and watch the charts','<b>Health checks:</b> thyroid timing and the 12 week retest list'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
+   '</ul></div>';
+}
+
+var VIEWS={today:viewToday,workout:viewWorkout,food:viewFood,rules:viewRules,track:viewTrack,health:viewHealth,plan:viewPlan};
+
+function render(){
+  renderHeader();renderNav();
+  document.getElementById("main").innerHTML=VIEWS[current]();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(ev){
+  var t=ev.target.closest("button");
+  if(!t)return;
+  if(t.dataset.tab){current=t.dataset.tab;render();window.scrollTo(0,0);return;}
+  if(t.dataset.wo){woSel=t.dataset.wo;render();return;}
+  if(t.dataset.food){foodMode=t.dataset.food;render();return;}
+  if(t.dataset.del){
+    if(confirm("Delete the entry for "+prettyLong(t.dataset.del)+"?")){delete S.log[t.dataset.del];save();render();}
+    return;
+  }
+  if(t.id==="saveEntry"){
+    var d=document.getElementById("f_date").value||TODAY,e={},any=false;
+    ["weight","waist","steps","sleep","protein","kcal","water"].forEach(function(f){
+      var v=document.getElementById("f_"+f).value;if(v!==""){e[f]=+v;any=true;}
+    });
+    var n=document.getElementById("f_notes").value.trim();if(n){e.notes=n;any=true;}
+    if(!any){document.getElementById("saveMsg").textContent="Nothing to save yet.";return;}
+    S.log[d]=e;save();render();
+    var m=document.getElementById("saveMsg");if(m)m.textContent="Saved for "+prettyLong(d)+".";
+    return;
+  }
+  if(t.id==="saveSettings"){
+    var st=document.getElementById("s_start").value;
+    if(st)S.settings.start=st;
+    var sw=document.getElementById("s_sw").value,tw=document.getElementById("s_tw").value,twa=document.getElementById("s_twa").value;
+    if(sw!=="")S.settings.startWeight=+sw;
+    if(tw!=="")S.settings.targetWeight=+tw;
+    if(twa!=="")S.settings.targetWaist=+twa;
+    save();render();return;
+  }
+  if(t.id==="saveHealth"){
+    S.health.tabletStart=document.getElementById("t_start").value;
+    S.health.lastTsh=document.getElementById("t_tsh").value;
+    save();render();return;
+  }
+  if(t.id==="exportBtn"){
+    var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fitplan-backup-"+TODAY+".json";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    document.getElementById("dataMsg").textContent="Backup downloaded.";return;
+  }
+  if(t.id==="importBtn"){document.getElementById("importFile").click();return;}
+  if(t.id==="resetBtn"){
+    if(confirm("Erase all saved entries on this device? This cannot be undone.")){
+      S=defaults();save();render();
+    }
+    return;
+  }
+});
+document.addEventListener("change",function(ev){
+  var t=ev.target;
+  if(t.dataset&&t.dataset.habit){
+    var c=S.checks[TODAY]=S.checks[TODAY]||{};
+    c[t.dataset.habit]=t.checked;save();render();return;
+  }
+  if(t.dataset&&t.dataset.ex){
+    var w=S.workouts[TODAY]=S.workouts[TODAY]||{};
+    w[t.dataset.ex]=t.checked;save();return;
+  }
+  if(t.dataset&&t.dataset.lift!==undefined){
+    if(t.value==="")delete S.lifts[t.dataset.lift];else S.lifts[t.dataset.lift]=+t.value;
+    save();return;
+  }
+  if(t.dataset&&t.dataset.hc!==undefined){
+    S.health.done[t.dataset.hc]=t.checked;save();render();return;
+  }
+  if(t.id==="importFile"&&t.files&&t.files[0]){
+    var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var p=JSON.parse(fr.result);
+        if(!p||typeof p!=="object"||!p.log)throw new Error("bad");
+        var d=defaults();for(var k in d){if(p[k]!==undefined)d[k]=p[k];}
+        S=d;save();render();
+        var m=document.getElementById("dataMsg");if(m)m.textContent="Backup imported.";
+      }catch(e){document.getElementById("dataMsg").textContent="That file doesn't look like a backup from this page.";}
+    };
+    fr.readAsText(t.files[0]);
+  }
+});
+render();
+</script>
+</body>
+</html>
