@@ -1,6 +1,6 @@
 /* Fit Plan service worker: works offline, updates in the background.
    Bump CACHE when you change cached files. */
-var CACHE = "fitplan-v3";
+var CACHE = "fitplan-v4";
 var FILES = ["./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
   "icons/apple-touch-icon.png", "icons/favicon-32.png"];

@@ -175,14 +175,11 @@ var HABITS=[
   {id:"tablet",t:"Took my thyroid tablet as prescribed (empty stomach, 30 to 60 min before breakfast)"},
   {id:"workout",t:"Workout or planned cardio done"},
   {id:"steps",t:"8,000+ steps"},
-  {id:"walk",t:"10 to 15 minute walk after dinner"},
   {id:"protein",t:"Protein at every meal (about 130 g for the day)"},
-  {id:"water",t:"3 to 3.5 litres of water"},
-  {id:"sugar",t:"No sugary drinks, sweets, bakery items or fried snacks"},
-  {id:"alcohol",t:"No alcohol"},
-  {id:"dinner",t:"Dinner finished by about 9 pm, lighter than lunch"},
+  {id:"clean",t:"No sugary drinks, sweets, fried snacks or alcohol"},
   {id:"sleep",t:"7 to 8 hours of sleep"}
 ];
+var STREAK_MIN=5;
 
 var WORKOUTS=[
   {id:"d1",name:"Day 1: Lower body and core",wd:[1],ex:[
@@ -296,6 +293,49 @@ var HEALTH_CHECKS=[
   "Review the plan with your doctor and adjust"
 ];
 
+
+/* ---------- weekly review ---------- */
+function windowDates(end,n){var a=[];for(var i=n-1;i>=0;i--)a.push(addDays(end,-i));return a;}
+function mean(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
+function avgField(dates,field){
+  var v=[];dates.forEach(function(d){var e=S.log[d];if(e&&e[field]!==undefined&&e[field]!==""&&!isNaN(+e[field]))v.push(+e[field]);});
+  return mean(v);
+}
+function trainedOn(d){
+  if(S.checks[d]&&S.checks[d].workout)return true;
+  var w=S.workouts[d];if(w){for(var k in w){if(w[k])return true;}}
+  return S.exlog.some(function(x){return x.date===d;});
+}
+function fmtDelta(v,unit,goodDown){
+  if(v===null)return "";
+  var r=Math.round(v*10)/10;
+  if(r===0)return "no change";
+  return (r>0?"+":"")+r+" "+unit+" vs last week";
+}
+function weeklyCard(){
+  var cur=windowDates(TODAY,7),prev=windowDates(addDays(TODAY,-7),7);
+  var wc=avgField(cur,"weight"),wp=avgField(prev,"weight");
+  var stc=avgField(cur,"steps");
+  var trained=cur.filter(trainedOn).length;
+  var habits=cur.reduce(function(a,d){return a+scoreFor(d);},0),habPct=Math.round(habits/(HABITS.length*7)*100);
+  var wl=sortedLog().filter(function(e){return e.waist!==undefined&&e.waist!==""&&!isNaN(+e.waist);});
+  var waistNow=wl.length?+wl[wl.length-1].waist:null,waistFirst=wl.length?+wl[0].waist:null;
+  var h='<div class="card"><h2>Last 7 days</h2><div class="grid two" style="gap:10px">';
+  h+='<div class="stat"><b>'+(wc!==null?(Math.round(wc*10)/10)+' kg':"No data")+'</b><span>average weight'+(wc!==null&&wp!==null?"<br>"+esc(fmtDelta(wc-wp,"kg")):"<br>weigh in 2 to 3 mornings")+'</span></div>';
+  h+='<div class="stat"><b>'+(waistNow!==null?waistNow+" cm":"No data")+'</b><span>waist'+(wl.length>1?"<br>"+esc(fmtDelta(waistNow-waistFirst,"cm").replace(" vs last week"," since first log")):"<br>measure every 2 weeks")+'</span></div>';
+  h+='<div class="stat"><b>'+trained+' of 7 days</b><span>trained or walked</span></div>';
+  h+='<div class="stat"><b>'+habPct+'%</b><span>of daily habits ticked'+(stc!==null?"<br>avg steps "+Math.round(stc).toLocaleString():"")+'</span></div></div>';
+  h+='<p class="muted" style="margin:10px 0 0;font-size:.85rem">Daily weight bounces around with water and salt. Judge fat loss by the weekly average and your waist. A loss of about 0.3 to 0.5 kg a week is the target.</p></div>';
+  return h;
+}
+function movingAvg(pts){
+  return pts.map(function(p){
+    var lo=addDays(p.date,-6),v=[];
+    pts.forEach(function(q){if(q.date>=lo&&q.date<=p.date)v.push(q.v);});
+    return {date:p.date,v:mean(v)};
+  });
+}
+
 /* ---------- helpers ---------- */
 var TABS=[["today","Today","☀️"],["workout","Train","🏋️"],["exlog","Log","📝"],["food","Food","🍽️"],["track","Track","📈"],["more","More","⋯"]];
 var MORE_SUB=["more","rules","health","plan"];
@@ -314,8 +354,8 @@ function scoreFor(date){
 }
 function streak(){
   var d=TODAY,count=0;
-  if(scoreFor(d)<7)d=addDays(d,-1);
-  while(scoreFor(d)>=7){count++;d=addDays(d,-1);if(count>400)break;}
+  if(scoreFor(d)<STREAK_MIN)d=addDays(d,-1);
+  while(scoreFor(d)>=STREAK_MIN){count++;d=addDays(d,-1);if(count>400)break;}
   return count;
 }
 function weekdayWorkout(date){
@@ -353,7 +393,7 @@ function viewToday(){
   var lost=(w!==null)?(S.settings.startWeight-w):null;
   var h='<div class="grid three" style="margin-bottom:14px">'+
     '<div class="stat"><b>'+done+' / '+HABITS.length+'</b><span>habits done today</span></div>'+
-    '<div class="stat"><b>'+streak()+' day'+(streak()===1?"":"s")+'</b><span>day streak</span></div>'+
+    '<div class="stat"><b>'+streak()+' day'+(streak()===1?"":"s")+'</b><span>day streak (5+ habits)</span></div>'+
     '<div class="stat"><b>'+(w!==null?w+' kg':"No entry")+'</b><span>'+(lost!==null?(lost>=0?lost.toFixed(1)+" kg down from start":Math.abs(lost).toFixed(1)+" kg above start"):"log it in Track")+'</span></div></div>';
   h+='<div class="card"><h2>Today, '+pretty(TODAY)+'</h2>'+
      '<p class="muted" style="margin:0 0 6px">Planned workout: <b style="color:var(--ink)">'+esc(wo.name)+'</b></p><ul class="plain">';
@@ -361,32 +401,82 @@ function viewToday(){
     h+='<li class="chk'+(c[x.id]?" done":"")+'"><input type="checkbox" id="h_'+x.id+'" data-habit="'+x.id+'"'+(c[x.id]?" checked":"")+'><label for="h_'+x.id+'">'+esc(x.t)+'</label></li>';
   });
   h+='</ul></div>';
+  h+='<div class="note good"><b>Keep in mind today:</b> about 3 litres of water, a 10 to 15 minute walk after dinner, and dinner done by about 9 pm.</div>';
+  h+=weeklyCard();
   h+='<div class="card"><h2>Last 14 days</h2><div class="heat">';
   for(var i=13;i>=0;i--){
-    var d=addDays(TODAY,-i),sc=scoreFor(d),cl=sc>=9?"l3":sc>=7?"l2":sc>=1?"l1":"";
+    var d=addDays(TODAY,-i),sc=scoreFor(d),cl=sc>=6?"l3":sc>=STREAK_MIN?"l2":sc>=1?"l1":"";
     h+='<i class="'+cl+'" title="'+pretty(d)+': '+sc+' of '+HABITS.length+'"></i>';
   }
   h+='</div><p class="muted" style="margin:8px 0 0;font-size:.85rem">Darker means more habits ticked. Hover or long-press a square for the day.</p></div>';
   return h;
 }
 
+var trainDraft={};
+function curWo(){return WORKOUTS.filter(function(w){return w.id===woSel;})[0];}
+function lastSession(name){
+  var key=name.toLowerCase(),best=null;
+  S.exlog.forEach(function(x){
+    if(x.name.toLowerCase()!==key||x.date>=TODAY)return;
+    if(!best||x.date>best.date||(x.date===best.date&&x.id>best.id))best=x;
+  });
+  return best;
+}
+function loggedToday(name){
+  var key=name.toLowerCase();
+  return S.exlog.filter(function(x){return x.date===TODAY&&x.name.toLowerCase()===key;});
+}
+function readTrain(){
+  var cards=document.querySelectorAll(".xcard");
+  for(var c=0;c<cards.length;c++){
+    var k=cards[c].getAttribute("data-k");
+    if(!trainDraft[k])continue;
+    var rows=cards[c].querySelectorAll(".setrow"),sets=[];
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i].querySelector("[data-tsr]"),w=rows[i].querySelector("[data-tsk]");
+      sets.push({reps:r?r.value:"",kg:w?w.value:""});
+    }
+    if(sets.length)trainDraft[k].sets=sets;
+  }
+}
 function viewWorkout(){
   if(!woSel)woSel=weekdayWorkout(TODAY).id;
   var todayId=weekdayWorkout(TODAY).id;
   var h='<div class="tabs2">'+WORKOUTS.map(function(w){
     return '<button data-wo="'+w.id+'" aria-pressed="'+(w.id===woSel)+'" class="'+(w.id===todayId?"today":"")+'">'+esc(w.name.split(":")[0])+'</button>';
   }).join("")+'</div>';
-  var wo=WORKOUTS.filter(function(w){return w.id===woSel;})[0];
+  var wo=curWo();
   var done=(S.workouts[TODAY]||{});
   h+='<div class="card"><h2>'+esc(wo.name)+'</h2>';
   if(wo.id===todayId)h+='<span class="pill">This is today\'s session</span>';
-  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks save for today\'s date. Log full sets in the Log tab.</p>';
+  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Tap <b>Log sets</b> on each lift: it shows what you did last time, so aim to match it or add a little weight or a rep. For the first 2 weeks use lighter weights and learn the form.</p>';
   wo.ex.forEach(function(e,i){
-    var key=wo.id+"|"+e[0],isCardio=!!e[2];
-    h+='<div class="ex"><div class="top"><input type="checkbox" id="e'+i+'" data-ex="'+esc(key)+'"'+(done[key]?" checked":"")+'>'+
-       '<label class="nm" for="e'+i+'"><b>'+esc(e[0])+'</b><small>'+esc(e[1])+'</small></label></div>';
-    if(!isCardio){
-      h+='<div class="kg"><span>Last weight (kg):</span><input type="number" inputmode="decimal" min="0" step="0.5" data-lift="'+esc(e[0])+'" value="'+(S.lifts[e[0]]!==undefined?esc(S.lifts[e[0]]):"")+'" placeholder="kg"></div>';
+    var isCardio=!!e[2],k=wo.id+"|"+i;
+    h+='<div class="ex xcard" data-k="'+esc(k)+'">';
+    if(isCardio){
+      var key=wo.id+"|"+e[0];
+      h+='<div class="top"><input type="checkbox" id="e'+i+'" data-ex="'+esc(key)+'"'+(done[key]?" checked":"")+'>'+
+         '<label class="nm" for="e'+i+'"><b>'+esc(e[0])+'</b><small>'+esc(e[1])+'</small></label></div>';
+    }else{
+      var today=loggedToday(e[0]),last=lastSession(e[0]);
+      h+='<div class="top"><div class="nm"><b>'+esc(e[0])+'</b><small>Plan: '+esc(e[1])+'</small>';
+      if(today.length)h+='<small style="color:var(--accent-text)">✓ Logged today: '+esc(today.map(function(x){return setsText(x.sets);}).join(" and "))+'</small>';
+      else if(last)h+='<small>Last time ('+esc(pretty(last.date))+'): '+esc(setsText(last.sets))+'</small>';
+      else h+='<small>First time, pick a weight you can lift with good form.</small>';
+      h+='</div></div>';
+      var d=trainDraft[k];
+      if(d){
+        d.sets.forEach(function(st,j){
+          h+='<div class="setrow"><span class="n">'+(j+1)+'</span>'+
+             '<input type="number" inputmode="numeric" min="0" placeholder="Reps" aria-label="Set '+(j+1)+' reps" data-tsr="1" value="'+esc(st.reps)+'">'+
+             '<input type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg" aria-label="Set '+(j+1)+' weight in kg" data-tsk="1" value="'+esc(st.kg)+'">'+
+             '<button type="button" data-trm="'+i+'|'+j+'" aria-label="Remove set '+(j+1)+'">✕</button></div>';
+        });
+        h+='<div class="btns" style="margin-top:2px"><button class="btn alt" type="button" data-tadd="'+i+'">+ Add set</button><button class="btn" type="button" data-tsave="'+i+'">Save</button><button class="btn alt" type="button" data-tcancel="'+i+'">Cancel</button></div>'+
+           '<p class="muted" id="tm'+i+'" style="margin:6px 0 0;font-size:.85rem"></p>';
+      }else{
+        h+='<div class="btns" style="margin-top:8px"><button class="btn alt" type="button" data-topen="'+i+'">'+(today.length?"Log more":"Log sets")+'</button></div>';
+      }
     }
     h+='</div>';
   });
@@ -427,6 +517,7 @@ function lineChart(points,opts){
   if(!points.length)return '<p class="empty">No entries yet.</p>';
   var W=640,H=220,pl=38,pr=12,pt=14,pb=26;
   var vals=points.map(function(p){return p.v;});
+  if(opts.avg)opts.avg.forEach(function(p){vals.push(p.v);});
   if(opts.target!==undefined&&opts.target!==""&&!isNaN(+opts.target))vals.push(+opts.target);
   var mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals);
   if(mn===mx){mn-=1;mx+=1;}
@@ -446,6 +537,10 @@ function lineChart(points,opts){
   }
   var d=points.map(function(p,i){return (i?"L":"M")+X(p.date).toFixed(1)+" "+Y(p.v).toFixed(1);}).join(" ");
   s+='<path d="'+d+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>';
+  if(opts.avg&&opts.avg.length>1){
+    var ad=opts.avg.map(function(p,i){return (i?"L":"M")+X(p.date).toFixed(1)+" "+Y(p.v).toFixed(1);}).join(" ");
+    s+='<path d="'+ad+'" fill="none" stroke="var(--violet)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linejoin="round"/>';
+  }
   points.forEach(function(p){s+='<circle cx="'+X(p.date).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3.5" fill="var(--accent)"><title>'+pretty(p.date)+': '+p.v+'</title></circle>';});
   s+='<text x="'+pl+'" y="'+(H-6)+'">'+pretty(points[0].date)+'</text><text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">'+pretty(points[points.length-1].date)+'</text></svg>';
   return s;
@@ -457,20 +552,21 @@ function series(field){
 function viewTrack(){
   var e=S.log[TODAY]||{};
   var h='<div class="card"><h2>Log an entry</h2><div class="row" style="margin-bottom:10px"><div><label class="f" for="f_date">Date</label><input type="date" id="f_date" value="'+TODAY+'" max="'+TODAY+'"></div><div></div></div>'+
-   '<div class="row r4">'+
+   '<div class="row">'+
    '<div><label class="f" for="f_weight">Weight (kg)</label><input type="number" inputmode="decimal" step="0.1" id="f_weight" value="'+(e.weight!==undefined?esc(e.weight):"")+'"></div>'+
    '<div><label class="f" for="f_waist">Waist at navel (cm)</label><input type="number" inputmode="decimal" step="0.1" id="f_waist" value="'+(e.waist!==undefined?esc(e.waist):"")+'"></div>'+
+   '</div><details style="margin-top:12px"><summary>More measurements (optional)</summary><div class="row r4" style="margin-top:10px">'+
    '<div><label class="f" for="f_steps">Steps</label><input type="number" inputmode="numeric" id="f_steps" value="'+(e.steps!==undefined?esc(e.steps):"")+'"></div>'+
    '<div><label class="f" for="f_sleep">Sleep (hours)</label><input type="number" inputmode="decimal" step="0.25" id="f_sleep" value="'+(e.sleep!==undefined?esc(e.sleep):"")+'"></div>'+
    '<div><label class="f" for="f_protein">Protein (g)</label><input type="number" inputmode="numeric" id="f_protein" value="'+(e.protein!==undefined?esc(e.protein):"")+'"></div>'+
    '<div><label class="f" for="f_kcal">Calories (optional)</label><input type="number" inputmode="numeric" id="f_kcal" value="'+(e.kcal!==undefined?esc(e.kcal):"")+'"></div>'+
    '<div><label class="f" for="f_water">Water (litres)</label><input type="number" inputmode="decimal" step="0.1" id="f_water" value="'+(e.water!==undefined?esc(e.water):"")+'"></div>'+
-   '<div></div></div>'+
-   '<div style="margin-top:10px"><label class="f" for="f_notes">Notes (energy, mood, cravings, how training felt)</label><textarea id="f_notes">'+(e.notes?esc(e.notes):"")+'</textarea></div>'+
+   '</div></details>'+
+   '<div style="margin-top:12px"><label class="f" for="f_notes">Notes (energy, mood, cravings, how training felt)</label><textarea id="f_notes">'+(e.notes?esc(e.notes):"")+'</textarea></div>'+
    '<div class="btns"><button class="btn" id="saveEntry">Save entry</button></div><p class="muted" id="saveMsg" style="margin:8px 0 0;font-size:.88rem"></p></div>';
 
   var wS=series("weight"),waS=series("waist");
-  h+='<div class="card"><h2>Weight</h2>'+lineChart(wS,{label:"Weight over time",target:S.settings.targetWeight})+'</div>';
+  h+='<div class="card"><h2>Weight</h2>'+lineChart(wS,{label:"Weight over time",target:S.settings.targetWeight,avg:wS.length>1?movingAvg(wS):null})+'<p class="muted" style="margin:6px 0 0;font-size:.85rem">Solid line: daily weight. Dashed line: 7-day average, the number that matters.</p></div>';
   h+='<div class="card"><h2>Waist</h2>'+lineChart(waS,{label:"Waist over time",target:S.settings.targetWaist})+'</div>';
 
   var log=sortedLog().slice().reverse();
@@ -673,11 +769,40 @@ document.addEventListener("click",function(ev){
   var t=ev.target.closest("button");
   if(!t)return;
   if(t.dataset.tab){current=t.dataset.tab;render();window.scrollTo(0,0);return;}
-  if(t.dataset.wo){woSel=t.dataset.wo;render();return;}
+  if(t.dataset.wo){woSel=t.dataset.wo;trainDraft={};render();return;}
   if(t.dataset.food){foodMode=t.dataset.food;render();return;}
   if(t.dataset.del){
     if(confirm("Delete the entry for "+prettyLong(t.dataset.del)+"?")){delete S.log[t.dataset.del];save();render();}
     return;
+  }
+  if(t.dataset.topen!==undefined){
+    readTrain();
+    var wo1=curWo(),i1=+t.dataset.topen,k1=wo1.id+"|"+i1,ls=lastSession(wo1.ex[i1][0]);
+    var cnt=parseInt(wo1.ex[i1][1],10)||3,sets1=[];
+    if(ls){sets1=ls.sets.map(function(x){return {reps:String(x.reps),kg:x.kg===null?"":String(x.kg)};});}
+    else{for(var q=0;q<cnt;q++)sets1.push({reps:"",kg:""});}
+    trainDraft[k1]={sets:sets1};render();return;
+  }
+  if(t.dataset.tadd!==undefined){
+    readTrain();var wo2=curWo(),k2=wo2.id+"|"+t.dataset.tadd,dd=trainDraft[k2];
+    if(dd){var l2=dd.sets[dd.sets.length-1]||{reps:"",kg:""};dd.sets.push({reps:l2.reps,kg:l2.kg});}
+    render();return;
+  }
+  if(t.dataset.trm!==undefined){
+    readTrain();var pr=t.dataset.trm.split("|"),k3=curWo().id+"|"+pr[0];
+    if(trainDraft[k3]&&trainDraft[k3].sets.length>1)trainDraft[k3].sets.splice(+pr[1],1);
+    render();return;
+  }
+  if(t.dataset.tcancel!==undefined){
+    readTrain();delete trainDraft[curWo().id+"|"+t.dataset.tcancel];render();return;
+  }
+  if(t.dataset.tsave!==undefined){
+    readTrain();
+    var wo4=curWo(),i4=+t.dataset.tsave,k4=wo4.id+"|"+i4,dr=trainDraft[k4],sets4=[];
+    if(dr)dr.sets.forEach(function(x){if(x.reps!==""&&+x.reps>0)sets4.push({reps:+x.reps,kg:(x.kg===""?null:+x.kg)});});
+    if(!sets4.length){var mm=document.getElementById("tm"+i4);if(mm)mm.textContent="Add reps for at least one set.";return;}
+    S.exlog.push({id:Date.now(),date:TODAY,name:wo4.ex[i4][0],sets:sets4});
+    delete trainDraft[k4];save();render();return;
   }
   if(t.id==="addSet"){
     readDraft();var ls=draft.sets[draft.sets.length-1]||{reps:"",kg:""};
