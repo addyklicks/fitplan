@@ -88,6 +88,16 @@ svg{width:100%;height:auto;display:block}
 details{border-bottom:1px solid var(--line);padding:8px 0}
 details:last-child{border-bottom:0}
 summary{cursor:pointer;font-weight:600}
+.setrow{display:grid;grid-template-columns:34px 1fr 1fr 40px;gap:8px;align-items:center;margin-bottom:8px}
+.setrow span.n{color:var(--muted);font-size:.9rem;text-align:center}
+.setrow button{border:1px solid var(--line);background:var(--card);color:var(--bad);border-radius:8px;height:38px;font:inherit;cursor:pointer}
+.xl{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.xl:last-child{border-bottom:0}
+.xl .t{flex:1}
+.xl .t small{display:block;color:var(--muted)}
+.xl button{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;padding:3px 9px;font:inherit;font-size:.82rem;cursor:pointer}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 2px}
+.dh:first-of-type{margin-top:0}
 footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.82rem}
 </style>
 </head>
@@ -111,7 +121,7 @@ var KEY="fitplan.v1";
 var memFallback=null;
 function defaults(){
   return {settings:{start:"2026-12-18",days:120,startWeight:74,targetWeight:70,startWaist:"",targetWaist:90},
-          checks:{},workouts:{},lifts:{},log:{},health:{tabletStart:"",lastTsh:"",done:{}}};
+          checks:{},workouts:{},lifts:{},log:{},exlog:[],health:{tabletStart:"",lastTsh:"",done:{}}};
 }
 function load(){
   var d=defaults(),raw=null;
@@ -262,7 +272,7 @@ var HEALTH_CHECKS=[
 ];
 
 /* ---------- helpers ---------- */
-var TABS=[["today","Today"],["workout","Workouts"],["food","Food"],["rules","Do and Don't"],["track","Tracker"],["health","Health checks"],["plan","The plan"]];
+var TABS=[["today","Today"],["workout","Workouts"],["exlog","Exercise log"],["food","Food"],["rules","Do and Don't"],["track","Tracker"],["health","Health checks"],["plan","The plan"]];
 var current="today";
 var woSel=null;
 var foodMode="nv";
@@ -343,7 +353,7 @@ function viewWorkout(){
   var done=(S.workouts[TODAY]||{});
   h+='<div class="card"><h2>'+esc(wo.name)+'</h2>';
   if(wo.id===todayId)h+='<span class="pill">This is today\'s session</span>';
-  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks and weights save for today\'s date.</p>';
+  h+='<p class="muted" style="margin:6px 0 4px;font-size:.9rem">Warm up for 5 to 8 minutes first. Keep 1 to 2 reps in reserve. Add a little weight or a rep each week. For the first 2 weeks use lighter weights and learn the form. Ticks save for today\'s date. Log full sets in the Exercise log tab.</p>';
   wo.ex.forEach(function(e,i){
     var key=wo.id+"|"+e[0],isCardio=!!e[2];
     h+='<div class="ex"><div class="top"><input type="checkbox" id="e'+i+'" data-ex="'+esc(key)+'"'+(done[key]?" checked":"")+'>'+
@@ -503,11 +513,107 @@ function viewPlan(){
    ['<b>Weeks 1 to 2:</b> light weights, learn the exercises, build the routine','<b>Weeks 3 to 8:</b> add weight or a rep each week, stay consistent with food and steps','<b>Weeks 9 to 12:</b> keep progressing, then do the 12 week blood tests','<b>Weeks 13 to 17:</b> adjust with your doctor, keep going, aim for the targets'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
    '</ul></div></div>'+
    '<div class="card"><h2>How to use this page</h2><ul class="plain">'+
-   ['<b>Today:</b> tick your daily habits','<b>Workouts:</b> follow the session for the day and log your weights','<b>Food:</b> your sample day, swaps and protein guide','<b>Tracker:</b> log weight, waist, steps and sleep and watch the charts','<b>Health checks:</b> thyroid timing and the 12 week retest list'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
+   ['<b>Today:</b> tick your daily habits','<b>Workouts:</b> follow the session for the day and tick off each exercise','<b>Exercise log:</b> record each exercise with its sets, reps and weight and watch your lifts go up','<b>Food:</b> your sample day, swaps and protein guide','<b>Tracker:</b> log weight, waist, steps and sleep and watch the charts','<b>Health checks:</b> thyroid timing and the 12 week retest list'].map(function(x){return '<li class="chk" style="padding:7px 0">'+x+'</li>';}).join("")+
    '</ul></div>';
 }
 
-var VIEWS={today:viewToday,workout:viewWorkout,food:viewFood,rules:viewRules,track:viewTrack,health:viewHealth,plan:viewPlan};
+
+/* ---------- exercise log ---------- */
+var draft={date:TODAY,name:"",sets:[{reps:"",kg:""},{reps:"",kg:""},{reps:"",kg:""}]};
+var exChart="";
+function readDraft(){
+  var d=document.getElementById("x_date"),n=document.getElementById("x_name");
+  if(!d||!n)return;
+  draft.date=d.value||TODAY;draft.name=n.value;
+  var rows=document.querySelectorAll(".setrow");
+  var sets=[];
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i].querySelector("[data-sr]"),k=rows[i].querySelector("[data-sk]");
+    sets.push({reps:r?r.value:"",kg:k?k.value:""});
+  }
+  if(sets.length)draft.sets=sets;
+}
+function exNames(){
+  var seen={};
+  WORKOUTS.forEach(function(w){w.ex.forEach(function(e){if(!e[2])seen[e[0]]=1;});});
+  S.exlog.forEach(function(x){seen[x.name]=1;});
+  return Object.keys(seen).sort();
+}
+function loggedNames(){
+  var map={};
+  S.exlog.forEach(function(x){map[x.name.toLowerCase()]=x.name;});
+  return Object.keys(map).map(function(k){return map[k];}).sort();
+}
+function setsText(sets){
+  var same=sets.length>1&&sets.every(function(s){return s.reps===sets[0].reps&&s.kg===sets[0].kg;});
+  function w(kg){return kg===null||kg===undefined?"bodyweight":kg+" kg";}
+  if(same)return sets.length+" × "+sets[0].reps+" @ "+w(sets[0].kg);
+  return sets.map(function(s){return s.reps+" × "+w(s.kg);}).join(", ");
+}
+function volume(sets){return sets.reduce(function(a,s){return a+(s.kg?s.reps*s.kg:0);},0);}
+function topKg(x){return x.sets.reduce(function(m,s){return s.kg!==null&&s.kg>m?s.kg:m;},0);}
+
+function viewExlog(){
+  var h='<div class="card"><h2>Log an exercise</h2>'+
+   '<div class="row"><div><label class="f" for="x_date">Date</label><input type="date" id="x_date" value="'+esc(draft.date)+'" max="'+TODAY+'"></div>'+
+   '<div><label class="f" for="x_name">Exercise name</label><input type="text" id="x_name" list="exnames" placeholder="e.g. Bench press" autocomplete="off" value="'+esc(draft.name)+'"></div></div>'+
+   '<datalist id="exnames">'+exNames().map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist>'+
+   '<h3>Sets</h3>';
+  draft.sets.forEach(function(s,i){
+    h+='<div class="setrow"><span class="n">'+(i+1)+'</span>'+
+       '<input type="number" inputmode="numeric" min="0" placeholder="Reps" aria-label="Set '+(i+1)+' reps" data-sr="1" value="'+esc(s.reps)+'">'+
+       '<input type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg" aria-label="Set '+(i+1)+' weight in kg" data-sk="1" value="'+esc(s.kg)+'">'+
+       '<button type="button" data-rmset="'+i+'" aria-label="Remove set '+(i+1)+'">✕</button></div>';
+  });
+  h+='<p class="muted" style="margin:0 0 4px;font-size:.85rem">Leave weight empty for bodyweight exercises like pull-ups or planks (use reps or seconds).</p>'+
+     '<div class="btns"><button class="btn alt" id="addSet" type="button">+ Add set</button><button class="btn" id="saveEx" type="button">Save exercise</button></div>'+
+     '<p class="muted" id="exMsg" style="margin:8px 0 0;font-size:.88rem"></p></div>';
+
+  /* progress */
+  var names=loggedNames();
+  if(names.length){
+    if(!exChart||names.map(function(n){return n.toLowerCase();}).indexOf(exChart.toLowerCase())<0)exChart=names[0];
+    var key=exChart.toLowerCase();
+    var mine=S.exlog.filter(function(x){return x.name.toLowerCase()===key;}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+    var byDate={};
+    mine.forEach(function(x){var t=topKg(x);if(byDate[x.date]===undefined||t>byDate[x.date])byDate[x.date]=t;});
+    var pts=Object.keys(byDate).sort().filter(function(d){return byDate[d]>0;}).map(function(d){return {date:d,v:byDate[d]};});
+    var best=0,bestDate="";
+    mine.forEach(function(x){var t=topKg(x);if(t>best){best=t;bestDate=x.date;}});
+    var last=mine[mine.length-1];
+    h+='<div class="card"><h2>Progress</h2><label class="f" for="x_chart">Exercise</label><select id="x_chart">'+
+       names.map(function(n){return '<option value="'+esc(n)+'"'+(n.toLowerCase()===key?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select>'+
+       '<div class="grid two" style="margin:12px 0"><div class="stat"><b>'+(best?best+" kg":"Bodyweight")+'</b><span>'+(best?"heaviest set, "+esc(pretty(bestDate)):"no weight logged")+'</span></div>'+
+       '<div class="stat"><b>'+mine.length+' session'+(mine.length===1?"":"s")+'</b><span>last on '+esc(pretty(last.date))+': '+esc(setsText(last.sets))+'</span></div></div>';
+    if(pts.length>1)h+=lineChart(pts,{label:"Heaviest set per session for "+exChart});
+    else h+='<p class="empty">Log this exercise on two different days to see a chart.</p>';
+    h+='</div>';
+  }
+
+  /* history */
+  var all=S.exlog.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.id-a.id);});
+  h+='<div class="card"><h2>History</h2>';
+  if(!all.length)h+='<p class="empty">Nothing logged yet.</p>';
+  else{
+    var curDate="",dayVol=0;
+    var groups=[];
+    all.forEach(function(x){
+      if(x.date!==curDate){curDate=x.date;groups.push({date:x.date,items:[]});}
+      groups[groups.length-1].items.push(x);
+    });
+    groups.forEach(function(g){
+      var v=g.items.reduce(function(a,x){return a+volume(x.sets);},0);
+      h+='<div class="dh"><b>'+esc(prettyLong(g.date))+'</b><span class="muted" style="font-size:.85rem">'+g.items.length+' exercise'+(g.items.length===1?"":"s")+(v?" · "+Math.round(v).toLocaleString()+" kg total":"")+'</span></div>';
+      g.items.forEach(function(x){
+        h+='<div class="xl"><div class="t"><b>'+esc(x.name)+'</b><small>'+esc(setsText(x.sets))+'</small></div><button type="button" data-delex="'+x.id+'">Delete</button></div>';
+      });
+    });
+  }
+  h+='</div>';
+  return h;
+}
+
+var VIEWS={today:viewToday,workout:viewWorkout,exlog:viewExlog,food:viewFood,rules:viewRules,track:viewTrack,health:viewHealth,plan:viewPlan};
 
 function render(){
   renderHeader();renderNav();
@@ -523,6 +629,41 @@ document.addEventListener("click",function(ev){
   if(t.dataset.food){foodMode=t.dataset.food;render();return;}
   if(t.dataset.del){
     if(confirm("Delete the entry for "+prettyLong(t.dataset.del)+"?")){delete S.log[t.dataset.del];save();render();}
+    return;
+  }
+  if(t.id==="addSet"){
+    readDraft();var ls=draft.sets[draft.sets.length-1]||{reps:"",kg:""};
+    draft.sets.push({reps:ls.reps,kg:ls.kg});render();return;
+  }
+  if(t.dataset.rmset!==undefined){
+    readDraft();
+    if(draft.sets.length>1)draft.sets.splice(+t.dataset.rmset,1);
+    render();return;
+  }
+  if(t.id==="saveEx"){
+    readDraft();
+    var nm=draft.name.trim(),m=document.getElementById("exMsg");
+    var sets=[];
+    draft.sets.forEach(function(s){
+      if(s.reps!==""&&+s.reps>0)sets.push({reps:+s.reps,kg:(s.kg===""?null:+s.kg)});
+    });
+    if(!nm){m.textContent="Enter an exercise name first.";return;}
+    if(!sets.length){m.textContent="Add reps for at least one set.";return;}
+    var canon=nm;
+    S.exlog.forEach(function(x){if(x.name.toLowerCase()===nm.toLowerCase())canon=x.name;});
+    S.exlog.push({id:Date.now(),date:draft.date||TODAY,name:canon,sets:sets});
+    save();
+    var savedName=canon,savedDate=draft.date;
+    draft.name="";draft.sets=[{reps:"",kg:""},{reps:"",kg:""},{reps:"",kg:""}];
+    exChart=savedName;
+    render();
+    var m2=document.getElementById("exMsg");if(m2)m2.textContent="Saved "+savedName+" for "+prettyLong(savedDate)+".";
+    return;
+  }
+  if(t.dataset.delex){
+    if(confirm("Delete this exercise entry?")){
+      S.exlog=S.exlog.filter(function(x){return String(x.id)!==t.dataset.delex;});save();render();
+    }
     return;
   }
   if(t.id==="saveEntry"){
@@ -581,6 +722,7 @@ document.addEventListener("change",function(ev){
   if(t.dataset&&t.dataset.hc!==undefined){
     S.health.done[t.dataset.hc]=t.checked;save();render();return;
   }
+  if(t.id==="x_chart"){exChart=t.value;render();return;}
   if(t.id==="importFile"&&t.files&&t.files[0]){
     var fr=new FileReader();
     fr.onload=function(){
